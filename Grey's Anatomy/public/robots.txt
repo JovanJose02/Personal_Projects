@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://greys-anatomy-relationship-map.vercel.app/sitemap.xml
