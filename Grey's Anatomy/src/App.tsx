@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { cast } from "./cast";
+import { credits, type PhotoCredit } from "./credits";
 
 type Level = "Marriage" | "Dating" | "Hookup";
 type Relationship = {
@@ -318,6 +319,15 @@ function Icon({ name }: { name: "search" | "plus" | "minus" | "reset" | "close" 
   return <svg viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>;
 }
 
+function CreditLine({ credit }: { credit: PhotoCredit }) {
+  return <>
+    <a href={credit.source} target="_blank" rel="noreferrer">{credit.by}</a>
+    {credit.license && <>, <a href={credit.license.url} target="_blank" rel="license noreferrer">{credit.license.name}</a></>}
+  </>;
+}
+
+const creditList = Object.keys(cast).filter((name) => credits[name]);
+
 export default function App() {
   const [levels, setLevels] = useState<Level[]>(["Marriage", "Dating", "Hookup"]);
   const [era, setEra] = useState("All seasons");
@@ -540,6 +550,7 @@ export default function App() {
                 <h2>{selected}</h2>
                 {castFor(selected) && <p>Played by <strong>{castFor(selected).actor}</strong></p>}
                 <p className="specialty">Specialty <strong>{specialtyFor(selected)}</strong></p>
+                {credits[selected] && <p className="photo-credit">Photo: <CreditLine credit={credits[selected]} /></p>}
               </div>
             </div>
             <div className="big-stat"><strong>{selectedRelationships.length}</strong><span>known<br />relationships</span></div>
@@ -558,7 +569,18 @@ export default function App() {
           </aside>
         )}
       </section>
-      <footer>Data spans Grey&apos;s Anatomy, Private Practice &amp; Station 19 <span>·</span> Cast portraits via Wikimedia Commons &amp; TVmaze.</footer>
+      <footer>
+        Data spans Grey&apos;s Anatomy, Private Practice &amp; Station 19 <span>·</span> Cast portraits via Wikimedia Commons &amp; TVmaze.
+        <details className="credits">
+          <summary>Photo credits</summary>
+          <p>Photos are resized, and cropped to circles in the network. Each name links to the original photo or the actor&apos;s page at the source.</p>
+          <ul>
+            {creditList.map((name) => (
+              <li key={name}><b>{cast[name].actor}</b> ({name}): <CreditLine credit={credits[name]} /></li>
+            ))}
+          </ul>
+        </details>
+      </footer>
     </main>
   );
 }

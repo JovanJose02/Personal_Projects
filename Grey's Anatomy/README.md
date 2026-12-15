@@ -76,6 +76,7 @@ flowchart TD
 | `src/main.tsx` | Mounts React and loads the global styles |
 | `src/App.tsx` | Relationship and specialty data, filters, graph layout, and the whole interface |
 | `src/cast.ts` | Maps each character to an actor and a photo |
+| `src/credits.ts` | Source, photographer and license for each portrait |
 | `src/index.css` | Styling, fonts, and the small-screen layout |
 | `public/cast/` | Character portraits |
 | `vite.config.ts` | Build setup, the `@` alias for `src`, and Figma Make plugins |
@@ -98,7 +99,7 @@ flowchart TD
 | --- | --- |
 | A relationship | `raw` in `src/App.tsx`, one per line: `season\|person A\|person B\|level\|duration\|status` |
 | A specialty or role | `specialties` in `src/App.tsx` |
-| An actor or photo | `src/cast.ts`, with the image in `public/cast/` |
+| An actor or photo | `src/cast.ts`, with the image in `public/cast/` and its credit in `src/credits.ts` |
 
 Names must be spelled the same everywhere, because they link the data together. The tables below are a copy, so update them too.
 
@@ -535,4 +536,4 @@ Names must be spelled the same everywhere, because they link the data together. 
 
 ## Credits
 
-Cast portraits come from Wikimedia Commons and TVmaze. This is a fan project and is not affiliated with ABC or the makers of *Grey's Anatomy*.
+Cast portraits come from Wikimedia Commons and TVmaze. Each one is credited on the site under "Photo credits", and the sources and licenses are listed in [`src/credits.ts`](src/credits.ts). This is a fan project and is not affiliated with ABC or the makers of *Grey's Anatomy*.
